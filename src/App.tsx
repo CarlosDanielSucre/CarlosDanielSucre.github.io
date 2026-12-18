@@ -49,7 +49,7 @@ export function App() {
       <div className="relative z-10">
         <Navbar lang={lang} onToggleLang={setLang} />
         <main>
-          <Hero lang={lang} copiedEmail={copiedEmail} onCopyEmail={handleCopyEmail} />
+          <Hero lang={lang} />
           <LifecycleSection lang={lang} />
           <ExperienceSection lang={lang} />
           <ProjectsSection lang={lang} />

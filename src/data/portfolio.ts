@@ -77,8 +77,8 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/carlos-daniel-sucre-cordova-509769193/',
   email: 'carlosdanielsucre568@gmail.com',
   location: {
-    pt: 'Brasil · Aberto a 100% Remoto',
-    en: 'Brazil · Open to 100% Remote',
+    pt: 'Brasil',
+    en: 'Brazil',
   },
   origin: {
     pt: 'Desenvolvedor venezuelano vivendo no Brasil',
@@ -100,33 +100,47 @@ export const UI_COPY = {
     contact: { pt: 'Contato', en: 'Contact' },
   },
   hero: {
-    status: {
-      pt: 'Engenheiro de Software · Philips Clinical Informatics',
-      en: 'Software Engineer · Philips Clinical Informatics',
+    greeting: {
+      pt: 'Olá, eu sou Carlos',
+      en: "Hey, I'm Carlos",
     },
-    headlinePrefix: {
-      pt: 'Construo software de',
-      en: 'I engineer software',
+    headline: {
+      pt: 'Desenvolvedor construindo software de ponta a ponta.',
+      en: 'Developer building end-to-end software.',
     },
-    headlineAccent: {
-      pt: 'ponta a ponta.',
-      en: 'end to end.',
+    summary: {
+      pt: 'Sou desenvolvedor venezuelano vivendo no Brasil. Gosto de entender como as coisas funcionam por completo — da modelagem de dados e regras de negócio às APIs e à interface.',
+      en: "I'm a Venezuelan developer living in Brazil. I like understanding how systems work from start to finish — from data modeling and business rules to APIs and user interfaces.",
     },
-    subheadline: {
-      pt: 'Do modelo relacional em Oracle e PostgreSQL às APIs em Java/Spring Boot, interfaces em Angular/React e depuração em produção — foco em entender cada camada do sistema e entregar soluções sólidas do começo ao fim.',
-      en: 'From relational modeling in Oracle and PostgreSQL to Java/Spring Boot APIs, Angular/React interfaces, and production debugging — focused on understanding every layer and shipping solid solutions from start to finish.',
-    },
-    ctaProjects: { pt: 'Ver Projetos', en: 'Explore Projects' },
-    ctaGithub: { pt: 'GitHub', en: 'GitHub' },
-    ctaCopyEmail: { pt: 'Copiar E-mail', en: 'Copy Email' },
+    ctaProjects: { pt: 'Ver projetos', en: 'Explore projects' },
     copiedEmail: { pt: 'E-mail copiado!', en: 'Email copied!' },
-    systemCardTitle: { pt: 'Perfil de Engenharia', en: 'Engineering Profile' },
-    metricReposLabel: { pt: 'Repositórios Públicos', en: 'Public Repositories' },
-    metricDomainLabel: { pt: 'Domínio Atual', en: 'Current Domain' },
-    metricDomainValue: { pt: 'Saúde Corporativa (Tasy)', en: 'Enterprise Healthcare (Tasy)' },
-    metricFocusLabel: { pt: 'Core Técnico', en: 'Core Focus' },
-    metricFocusValue: { pt: 'Java · SQL/PL-SQL · Web', en: 'Java · SQL/PL-SQL · Web' },
-    metricLanguagesLabel: { pt: 'Idiomas', en: 'Languages' },
+    nowTitle: { pt: 'O que estou construindo atualmente', en: 'What I am currently working on' },
+    nowItems: [
+      {
+        tag: { pt: 'Trabalho', en: 'Work' },
+        title: { pt: 'Tasy · Área Fiscal', en: 'Tasy · Fiscal Area' },
+        description: {
+          pt: 'Atualmente trabalhando com o software Tasy na área fiscal.',
+          en: 'Currently working on the Tasy enterprise platform in the fiscal area.',
+        },
+      },
+      {
+        tag: { pt: 'Projeto Pessoal', en: 'Personal Project' },
+        title: { pt: 'Field Service', en: 'Field Service' },
+        description: {
+          pt: 'Construindo um software próprio de Field Service para gestão de equipes externas.',
+          en: 'Building a personal Field Service software project for field team management.',
+        },
+      },
+      {
+        tag: { pt: 'Em paralelo', en: 'Side Project' },
+        title: { pt: 'Between Planets', en: 'Between Planets' },
+        description: {
+          pt: 'Desenvolvendo meu próprio jogo em paralelo, construindo sistemas e mecânicas do zero.',
+          en: 'Building my own game in parallel, crafting systems and mechanics from scratch.',
+        },
+      },
+    ],
   },
   lifecycle: {
     eyebrow: { pt: '01 // Mentalidade End-to-End', en: '01 // End-to-End Mindset' },
@@ -200,20 +214,20 @@ export const UI_COPY = {
     languagesCardTitle: { pt: 'Comunicação & Idiomas', en: 'Communication & Languages' },
   },
   contact: {
-    eyebrow: { pt: '05 // Vamos Conversar', en: '05 // Get in Touch' },
+    eyebrow: { pt: '05 // Contato', en: '05 // Contact' },
     title: {
-      pt: 'Procurando um engenheiro para construir e sustentar soluções completas?',
-      en: 'Looking for an engineer to build and own end-to-end solutions?',
+      pt: 'Quer trocar uma ideia sobre software, projetos ou tecnologia?',
+      en: 'Want to chat about software, projects, or tech?',
     },
     subtitle: {
-      pt: 'Aberto a conversas sobre oportunidades 100% remotas em desenvolvimento back-end Java, full-stack ou arquitetura de sistemas.',
-      en: 'Open to discussing 100% remote opportunities in Java backend, full-stack engineering, or systems architecture.',
+      pt: 'Fique à vontade para mandar um e-mail ou acompanhar o que venho construindo no GitHub e no LinkedIn.',
+      en: 'Feel free to send an email or follow what I have been building on GitHub and LinkedIn.',
     },
     copyEmailBtn: { pt: 'Copiar endereço de e-mail', en: 'Copy email address' },
     sendEmailBtn: { pt: 'Enviar E-mail', en: 'Send Email' },
     footerNote: {
-      pt: 'Construído com React, TypeScript e Tailwind CSS · Dados sincronizados com github.com/CarlosDanielSucre',
-      en: 'Built with React, TypeScript & Tailwind CSS · Synced with github.com/CarlosDanielSucre',
+      pt: 'Construído com React, TypeScript e Tailwind CSS · github.com/CarlosDanielSucre',
+      en: 'Built with React, TypeScript & Tailwind CSS · github.com/CarlosDanielSucre',
     },
   },
 };
