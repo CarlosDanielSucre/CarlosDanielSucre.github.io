@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ContactFooter } from './components/ContactFooter';
-import { ExperienceSection } from './components/ExperienceSection';
-import { Hero } from './components/Hero';
-import { LifecycleSection } from './components/LifecycleSection';
-import { Navbar } from './components/Navbar';
-import { ProjectsSection } from './components/ProjectsSection';
-import { StackSection } from './components/StackSection';
-import { Language, PROFILE } from './data/portfolio';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { HomeView } from './components/HomeView';
+import { SectionPages } from './components/SectionPages';
+import { Language } from './data/siteData';
 
 const STORAGE_KEY = 'carlos_portfolio_lang';
 
@@ -20,9 +17,15 @@ function getInitialLanguage(): Language {
   return 'pt';
 }
 
+function getHashRoute(): string {
+  const hash = window.location.hash.replace(/^#/, '');
+  if (!hash || hash === '') return '/';
+  return hash.startsWith('/') ? hash : `/${hash}`;
+}
+
 export function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [route, setRoute] = useState<string>(getHashRoute);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
@@ -33,30 +36,33 @@ export function App() {
     }
   }, [lang]);
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2200);
-    } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
-    }
+  useEffect(() => {
+    const onHashChange = () => {
+      setRoute(getHashRoute());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigate = (path: string) => {
+    const normalized = path.startsWith('/') ? path : `/${path}`;
+    window.location.hash = normalized;
+    setRoute(normalized);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   return (
-    <div className="relative min-h-screen bg-[#090B10] text-slate-100">
-      <div className="bg-radial-glow pointer-events-none fixed inset-0 z-0" />
-      <div className="relative z-10">
-        <Navbar lang={lang} onToggleLang={setLang} />
-        <main>
-          <Hero lang={lang} />
-          <LifecycleSection lang={lang} />
-          <ExperienceSection lang={lang} />
-          <ProjectsSection lang={lang} />
-          <StackSection lang={lang} />
-        </main>
-        <ContactFooter lang={lang} copiedEmail={copiedEmail} onCopyEmail={handleCopyEmail} />
-      </div>
+    <div className="min-h-screen space-y-24 bg-neutral-950 p-8 pb-20 text-neutral-100 sm:p-16 lg:p-20">
+      <Header lang={lang} onToggleLang={setLang} route={route} onNavigate={navigate} />
+      <main id="main-content">
+        {route === '/' ? (
+          <HomeView lang={lang} onNavigate={navigate} />
+        ) : (
+          <SectionPages route={route} lang={lang} onNavigate={navigate} />
+        )}
+      </main>
+      <Footer lang={lang} onNavigate={navigate} />
     </div>
   );
 }
