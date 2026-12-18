@@ -44,7 +44,7 @@ export function App() {
   };
 
   return (
-    <div className="bg-blueprint-grid relative min-h-screen bg-[#090B10] text-slate-100">
+    <div className="relative min-h-screen bg-[#090B10] text-slate-100">
       <div className="bg-radial-glow pointer-events-none fixed inset-0 z-0" />
       <div className="relative z-10">
         <Navbar lang={lang} onToggleLang={setLang} />
